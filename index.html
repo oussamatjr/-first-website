@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les Meilleurs Joueurs de Football du Monde</title>
+  <meta name="description" content="Découvrez les meilleurs joueurs de football du monde : Messi, Ronaldo, Mbappé, Haaland. Galerie avec images et interactions." />  <style>
+    /* ===== CSS ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f2f4f7;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    nav {
+      background-color: #111827;
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #60a5fa;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .players {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+    }
+
+    .card-content button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      background-color: #2563eb;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .card-content button:hover {
+      background-color: #1e40af;
+    }
+
+    .likes {
+      margin-top: 8px;
+      font-weight: bold;
+      color: #2563eb;
+    }
+
+    section.info {
+      margin-top: 60px;
+      background-color: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    footer {
+      margin-top: 60px;
+      background-color: #111827;
+      color: #9ca3af;
+      text-align: center;
+      padding: 20px;
+    }
+  </style></head>
+<body>  <header>
+    <h1>Les Meilleurs Joueurs de Football</h1>
+    <p>Découvrez les stars du football mondial avec leurs statistiques</p>
+  </header>  <nav>
+    <a href="#players">Joueurs</a>
+    <a href="#history">Football</a>
+    <a href="#about">À propos</a>
+  </nav>  <main class="container"><section id="players" class="players">
+
+  <div class="card">
+    <img src="Lionel Messi.jpg" alt="Lionel Messi">
+    <div class="card-content">
+      <h3>Lionel Messi</h3>
+      <p>Champion du monde 2022, considéré comme l’un des meilleurs joueurs de l’histoire.</p>
+      <button onclick="likePlayer(0)">J'aime</button>
+      <div class="likes" id="likes-0">Likes : 0</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg" alt="Cristiano Ronaldo">
+    <div class="card-content">
+      <h3>Cristiano Ronaldo</h3>
+      <p>Multiple Ballon d’Or, légende du football mondial.</p>
+      <button onclick="likePlayer(1)">J'aime</button>
+      <div class="likes" id="likes-1">Likes : 0</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="MBAPPE.jpg" alt="Kylian Mbappé">
+    <div class="card-content">
+      <h3>Kylian Mbappé</h3>
+      <p>Star française, vitesse incroyable et buteur exceptionnel.</p>
+      <button onclick="likePlayer(2)">J'aime</button>
+      <div class="likes" id="likes-2">Likes : 0</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="HALLAND.avif" alt="Erling Haaland">
+    <div class="card-content">
+      <h3>Erling Haaland</h3>
+      <p>Attaquant puissant, machine à buts en Europe.</p>
+      <button onclick="likePlayer(3)">J'aime</button>
+      <div class="likes" id="likes-3">Likes : 0</div>
+    </div>
+  </div>
+
+</section>
+
+<section id="history" class="info">
+  <h2>Pourquoi le football est le sport le plus populaire ?</h2>
+  <p>
+    Le football est le sport le plus suivi au monde grâce à sa simplicité et à l’émotion qu’il procure.
+    Des millions de fans regardent les matchs chaque semaine et soutiennent leurs joueurs préférés.
+  </p>
+  <p>
+    Les grandes compétitions comme la Coupe du Monde, la Ligue des Champions et les championnats européens
+    attirent un public mondial.
+  </p>
+</section>
+
+<section id="about" class="info">
+  <h2>À propos du site</h2>
+  <p>
+    Ce site est un projet éducatif créé pour apprendre le développement web avec HTML, CSS et JavaScript.
+    Il montre comment créer un site long, moderne et interactif.
+  </p>
+</section>
+<a href="https://Instagram.com/oussama___tjr" target="_blank">Visit My Instagram!</a>
+  </main> <footer>
+    © 2025 — Site Football | Projet Web
+  </footer>  <script>
+    // ===== JavaScript =====
+    let likes = [0, 0, 0, 0];
+
+    function likePlayer(index) {
+      likes[index]++;
+      document.getElementById('likes-' + index).textContent = 'Likes : ' + likes[index];
+  </script></body>
+</html>
